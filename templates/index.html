@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block style %}
-<link rel="stylesheet" href="{{ url_for('static', filename='index-style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index-style.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -130,7 +130,7 @@
     </a>
 </div>
 
-<script src="{{ url_for('static', filename='glow.js') }}"></script>
-<script src="{{ url_for('static', filename='countdown.js') }}"></script>
+<script src="{{ url_for('static', filename='js/glow.js') }}"></script>
+<script src="{{ url_for('static', filename='js/countdown.js') }}"></script>
 
 {% endblock %}

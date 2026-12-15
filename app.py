@@ -28,6 +28,7 @@ SHEET_URL = os.environ.get("SHEET_URL", DEFAULT_SHEET_URL)
 SHEET_TIMEOUT_SECONDS = 10
 CACHE_TTL_SECONDS = 5 * 60
 MAX_TEAM_SIZE = 3
+VISIBLE_ID_DIGITS = 4  # student IDs are shown as e.g. 6688xxx
 
 TEAMS_ERROR_MESSAGE = "The team list couldn't be loaded right now. Please try again in a few minutes."
 
@@ -38,18 +39,29 @@ logger = logging.getLogger(__name__)
 class Team(TypedDict):
     name: str
     program: str  # e.g. "ICT" or "DST, ICT" for a mixed team
-    members: list[str]  # student IDs
+    members: list[str]  # masked student IDs
 
 
 # --- Team data -------------------------------------------------------------
+
+
+def mask_student_id(student_id: str) -> str:
+    """Keep the first VISIBLE_ID_DIGITS characters and replace the rest with "x".
+
+    >>> mask_student_id("6688123")
+    '6688xxx'
+    """
+    visible = student_id[:VISIBLE_ID_DIGITS]
+    return visible + "x" * (len(student_id) - len(visible))
 
 
 def parse_teams_csv(text: str) -> list[Team]:
     """Parse the registration sheet CSV into teams, sorted by name (A-Z).
 
     Expected columns: "Team Name", then "Member N ID" and "Member N Program"
-    for N = 1..3. Blank member columns are skipped, and a stray "u" around
-    an ID (e.g. "u6788123") is removed. A team's program is the sorted,
+    for N = 1..3. Blank member columns are skipped, a stray "u" around an ID
+    (e.g. "u6788123") is removed, and IDs are masked with mask_student_id()
+    because this is a public archive. A team's program is the sorted,
     comma-separated set of its members' programs.
     """
     teams: list[Team] = []
@@ -59,7 +71,7 @@ def parse_teams_csv(text: str) -> list[Team]:
         for n in range(1, MAX_TEAM_SIZE + 1):
             student_id = (row.get(f"Member {n} ID") or "").strip()
             if student_id:
-                members.append(student_id.strip("u "))
+                members.append(mask_student_id(student_id.strip("u ")))
             program = (row.get(f"Member {n} Program") or "").strip()
             if program:
                 programs.add(program)

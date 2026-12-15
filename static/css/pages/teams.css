@@ -58,3 +58,11 @@
   color: var(--core-white);
 }
 
+
+/* Shown instead of the grid when the team list cannot be loaded */
+.teams-error {
+  width: 90%;
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 0.7;
+}

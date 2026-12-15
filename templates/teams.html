@@ -4,9 +4,12 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/teams.css') }}">
 {% endblock %}
 
-{% block page_title %}{{ teams|length }} Teams{% endblock %}
+{% block page_title %}{% if teams is not none %}{{ teams|length }} {% endif %}Teams{% endblock %}
 
 {% block page_content %}
+{% if error %}
+<p class="teams-error">{{ error }}</p>
+{% else %}
 <div class="teams-grid">
 
     {% for team in teams %}
@@ -25,4 +28,5 @@
     {% endfor %}
 
 </div>
+{% endif %}
 {% endblock %}

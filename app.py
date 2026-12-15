@@ -1,91 +1,147 @@
+"""ICTPC26 event website (archived).
+
+A small Flask app that serves the event pages. Every page is a static
+template except /teams, which lists the registered teams from a published
+Google Sheet (CSV).
+"""
+
+from __future__ import annotations
+
 import csv
-import requests
 import io
+import logging
+import os
+import time
+from typing import TypedDict
+
+import requests
 from flask import Flask, render_template
 
+# Published-to-web CSV of the team registration sheet. Override with the
+# SHEET_URL environment variable (see .env.example).
+DEFAULT_SHEET_URL = (
+    "https://docs.google.com/spreadsheets/d/e/"
+    "2PACX-1vSudT3DGFue2LrgIApc93JtG4LVBvjsGtajuasn7coYEfUdQN4Vh1D-mRq0Lt3sN4501NFkRP2AtrEW"
+    "/pub?output=csv"
+)
+SHEET_URL = os.environ.get("SHEET_URL", DEFAULT_SHEET_URL)
+SHEET_TIMEOUT_SECONDS = 10
+CACHE_TTL_SECONDS = 5 * 60
+MAX_TEAM_SIZE = 3
+
+TEAMS_ERROR_MESSAGE = "The team list couldn't be loaded right now. Please try again in a few minutes."
+
 app = Flask(__name__)
+logger = logging.getLogger(__name__)
 
-SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSudT3DGFue2LrgIApc93JtG4LVBvjsGtajuasn7coYEfUdQN4Vh1D-mRq0Lt3sN4501NFkRP2AtrEW/pub?output=csv"
+
+class Team(TypedDict):
+    name: str
+    program: str  # e.g. "ICT" or "DST, ICT" for a mixed team
+    members: list[str]  # student IDs
 
 
-# route for homepage
+# --- Team data -------------------------------------------------------------
+
+
+def parse_teams_csv(text: str) -> list[Team]:
+    """Parse the registration sheet CSV into teams, sorted by name (A-Z).
+
+    Expected columns: "Team Name", then "Member N ID" and "Member N Program"
+    for N = 1..3. Blank member columns are skipped, and a stray "u" around
+    an ID (e.g. "u6788123") is removed. A team's program is the sorted,
+    comma-separated set of its members' programs.
+    """
+    teams: list[Team] = []
+    for row in csv.DictReader(io.StringIO(text)):
+        members: list[str] = []
+        programs: set[str] = set()
+        for n in range(1, MAX_TEAM_SIZE + 1):
+            student_id = (row.get(f"Member {n} ID") or "").strip()
+            if student_id:
+                members.append(student_id.strip("u "))
+            program = (row.get(f"Member {n} Program") or "").strip()
+            if program:
+                programs.add(program)
+
+        teams.append(
+            {
+                "name": row.get("Team Name", "Unknown"),
+                "program": ", ".join(sorted(programs)),
+                "members": members,
+            }
+        )
+
+    return sorted(teams, key=lambda team: team["name"].lower())
+
+
+def fetch_teams() -> list[Team]:
+    """Download and parse the sheet. Raises requests.RequestException on failure."""
+    response = requests.get(SHEET_URL, timeout=SHEET_TIMEOUT_SECONDS)
+    response.raise_for_status()
+    response.encoding = "utf-8"  # the sheet contains Thai text and emoji
+    return parse_teams_csv(response.text)
+
+
+_teams_cache: dict = {"teams": None, "fetched_at": 0.0}
+
+
+def get_teams() -> list[Team] | None:
+    """Return the team list, cached in memory for CACHE_TTL_SECONDS.
+
+    If the download fails, the last good list is returned (even if stale);
+    if there is none, returns None.
+    """
+    is_fresh = time.monotonic() - _teams_cache["fetched_at"] < CACHE_TTL_SECONDS
+    if _teams_cache["teams"] is not None and is_fresh:
+        return _teams_cache["teams"]
+
+    try:
+        teams = fetch_teams()
+    except (requests.RequestException, csv.Error):
+        logger.exception("Could not load the team sheet")
+        return _teams_cache["teams"]
+
+    _teams_cache.update(teams=teams, fetched_at=time.monotonic())
+    return teams
+
+
+# --- Routes ----------------------------------------------------------------
+
+
 @app.route("/")
-def home():
+def home() -> str:
     return render_template("index.html")
 
 
 @app.route("/about")
-def about():
+def about() -> str:
     return render_template("about.html")
 
 
 @app.route("/rules")
-def rules():
+def rules() -> str:
     return render_template("rules.html")
 
 
 @app.route("/schedule")
-def schedule():
+def schedule() -> str:
     return render_template("schedule.html")
 
 
 @app.route("/scores")
-def scores():
+def scores() -> str:
+    """Final scoreboard (static DOMjudge export)."""
     return render_template("scores.html")
 
 
 @app.route("/teams")
-def teams():
-    try:
-        # Download the CSV text using requests (Lighter than Pandas)
-        response = requests.get(SHEET_URL)
-        response.raise_for_status()  # Check for download errors
-
-        # Force Python to read the file as UTF-8 (supports Thai, Emoji, etc.)
-        response.encoding = "utf-8"
-
-        # Parse CSV data
-        csv_file = io.StringIO(response.text)
-        reader = csv.DictReader(csv_file)
-
-        teams_data = []
-
-        for row in reader:
-            # --- Collect Members ---
-            members_list = []
-            if row.get("Member 1 ID", "").strip():
-                members_list.append(row["Member 1 ID"].strip("u "))
-            if row.get("Member 2 ID", "").strip():
-                members_list.append(row["Member 2 ID"].strip("u "))
-            if row.get("Member 3 ID", "").strip():
-                members_list.append(row["Member 3 ID"].strip("u "))
-
-            # --- Calculate Program ---
-            programs_found = set()
-            if row.get("Member 1 Program", "").strip():
-                programs_found.add(row["Member 1 Program"].strip())
-            if row.get("Member 2 Program", "").strip():
-                programs_found.add(row["Member 2 Program"].strip())
-            if row.get("Member 3 Program", "").strip():
-                programs_found.add(row["Member 3 Program"].strip())
-
-            program_display = ", ".join(sorted(programs_found))
-
-            teams_data.append(
-                {
-                    "name": row.get("Team Name", "Unknown"),
-                    "program": program_display,
-                    "members": members_list,
-                }
-            )
-
-        # Sort the teams (A-Z)
-        teams_data = sorted(teams_data, key=lambda x: x['name'].lower())
-
-        return render_template("teams.html", teams=teams_data)
-
-    except Exception as e:
-        return f"Error reading sheet: {e}"
+def teams() -> str:
+    """Registered teams, read from the Google Sheet."""
+    team_list = get_teams()
+    if team_list is None:
+        return render_template("teams.html", teams=None, error=TEAMS_ERROR_MESSAGE)
+    return render_template("teams.html", teams=team_list, error=None)
 
 
 if __name__ == "__main__":

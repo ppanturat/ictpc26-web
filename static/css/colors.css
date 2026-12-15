@@ -1,5 +1,6 @@
+/* Color palette. Every color used by the site's own stylesheets lives here. */
 :root {
-  /*  Core  */
+  /* --- Core --- */
   --core-white: #ffffff;
   --core-black: #1c1b1f;
 
@@ -35,11 +36,20 @@
   --core-turquoise: #41e0a8;
   --core-light-turquoise: #bdfbcc;
 
-  /*  ICTPC  */
+  /* --- ICTPC brand --- */
   --ictpc-light-cornflower: #b3cbff;
   --ictpc-bright-red: #ff4757;
   --ictpc-bright-blue: #0038e1;
   --ictpc-chartreuse: #bfee00;
   --ictpc-bright-magenta: #e056fd;
   --ictpc-bright-orange: #fbc503;
+
+  /* --- Translucent white (borders, tints, hover glow) --- */
+  --white-90: rgba(255, 255, 255, 0.9);
+  --white-70: rgba(255, 255, 255, 0.7);
+  --white-40: rgba(255, 255, 255, 0.4);
+  --white-20: rgba(255, 255, 255, 0.2);
+  --white-15: rgba(255, 255, 255, 0.15);
+  --white-10: rgba(255, 255, 255, 0.1);
+  --white-05: rgba(255, 255, 255, 0.05);
 }

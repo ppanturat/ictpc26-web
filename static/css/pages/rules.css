@@ -1,0 +1,164 @@
+/* Rules page: tab sidebar + content box on desktop, prev/next buttons on mobile. */
+
+a {
+  color: var(--core-white);
+}
+
+h4 {
+  font-weight: bold;
+}
+
+.layout-wrapper {
+  max-width: 880px;
+}
+
+.title-box {
+  padding: 10px 20px;
+}
+
+.corner {
+  transition: background-color 0.3s;
+}
+
+.section-title {
+  margin-bottom: 17px;
+}
+
+/* --- Layout: sidebar (left) + content (right) --- */
+.rules-grid {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 20px;
+  width: 90%;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.right-col {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  width: 100%;
+}
+
+/* --- Sidebar tabs --- */
+.tabs-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 150px;
+}
+
+.tab-btn {
+  padding: 10px;
+  border: 2px solid transparent;
+  background: none;
+  font-family: "Google Sans", sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  color: var(--core-white);
+  opacity: 0.7;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+  opacity: 1;
+  background-color: var(--white-10);
+}
+
+.tab-btn.active {
+  opacity: 1;
+  border-color: var(--core-white);
+  background-color: transparent;
+}
+
+/* --- Content box --- */
+.content-container {
+  flex-grow: 1;
+  min-height: 500px;
+  border-color: var(--white-70);
+  background-color: transparent;
+}
+
+/* Only the active tab is shown (toggled by the inline script) */
+.tab-content {
+  display: none;
+  flex-grow: 1;
+  animation: fade-in 0.5s;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Mobile prev/next buttons (hidden on desktop) --- */
+.mobile-nav-controls {
+  display: none;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  border: 1px solid var(--core-white);
+  font-family: "Google Sans", sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.nav-btn:active {
+  transform: scale(0.95);
+}
+
+.prev-btn {
+  background-color: var(--core-black);
+  color: var(--core-white);
+}
+
+/* The arrow icon is black; make it white on the black button */
+.prev-btn .icon {
+  filter: brightness(9) saturate(0);
+}
+
+.next-btn {
+  background-color: var(--core-white);
+  color: var(--core-black);
+}
+
+.next-btn .icon {
+  transform: scaleX(-1);
+}
+
+@media (max-width: 768px) {
+  .rules-grid {
+    flex-direction: column;
+  }
+
+  .tabs-sidebar {
+    display: none;
+  }
+
+  .content-container {
+    min-height: 300px;
+  }
+
+  .mobile-nav-controls {
+    display: flex;
+  }
+}

@@ -1,0 +1,14 @@
+/* Scores page: only the header. The scoreboard itself is styled by
+   static/scoreboard/style_domjudge.css (DOMjudge export). */
+
+.layout-wrapper {
+  max-width: 900px;
+}
+
+.title-box {
+  margin-bottom: 60px;
+}
+
+.main-title {
+  color: var(--core-white);
+}

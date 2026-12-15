@@ -7,7 +7,7 @@
 {% endblock %}
 
 {% block style %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/rules-style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/rules.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -220,17 +220,15 @@
     </div>
 
     <div class="mobile-nav-controls">
-        <button class="nav-btn prev-btn" onclick="changeTab(-1)" style="display: flex; align-items: center;"><img
-                class="icon" src="{{ url_for('static', filename='images/icons/arrow_back.svg') }}" alt="Go back"
-                style="filter: brightness(9) saturate(0);"> Previous</button>
-        <button class="nav-btn next-btn" onclick="changeTab(1)" style="display: flex; align-items: center;">Next <img
-                class="icon" src="{{ url_for('static', filename='images/icons/arrow_back.svg') }}" alt="Go back"
-                style="transform: scaleX(-1);"></button>
+        <button class="nav-btn prev-btn" onclick="changeTab(-1)"><img
+                class="icon" src="{{ url_for('static', filename='images/icons/arrow_back.svg') }}" alt="Go back"> Previous</button>
+        <button class="nav-btn next-btn" onclick="changeTab(1)">Next <img
+                class="icon" src="{{ url_for('static', filename='images/icons/arrow_back.svg') }}" alt="Go back"></button>
     </div>
 
 </div>
 
-<div style="height: 60px;"></div>
+<div class="page-end-spacer"></div>
 
 <script>
     const tabList = [ 'Team', 'Guidelines', 'Competition', 'Judgment', 'Ranking', 'Inquiries', 'Hardware', 'Software', 'Awards' ]

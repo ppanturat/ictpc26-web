@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block style %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/index-style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/home.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -11,20 +11,19 @@
 <h5>February 3–4, 2026</h5>
 <p class="subtitle">Faculty of Information and Communication Technology, Mahidol University</p>
 
-<div style="margin: auto; padding-bottom: 0;" class="menu-container-flexbox">
-    <a href="https://www.hackerrank.com/ictpc26" style="text-align: left;" class="spanning-flexboxes"
+<div class="menu-container-flexbox">
+    <a href="https://www.hackerrank.com/ictpc26" class="spanning-flexboxes"
         id="ictpc26-pset" target="_blank">
         <span class="corner tl"></span><span class="corner tr"></span>
         <span class="corner bl"></span><span class="corner br"></span>
 
-        <img class="icon" src="{{ url_for('static', filename='images/icons/competition.svg') }}"
-            style="min-width: 8% !important; max-width: 10%;" alt="ICTPC26 Problem Sets">
+        <img class="icon" src="{{ url_for('static', filename='images/icons/competition.svg') }}" alt="ICTPC26 Problem Sets">
         <p class="label">All ICTPC<i>26</i><br>Problem Sets<br></p>
 
     </a>
 </div>
 
-<div class="menu-container" style="margin-bottom: 0;">
+<div class="menu-container">
     <a href="{{ url_for('about') }}" class="box" id="about-box">
         <span class="corner tl"></span><span class="corner tr"></span>
         <span class="corner bl"></span><span class="corner br"></span>
@@ -87,17 +86,17 @@
     </a>
 </div>
 
-<div style="margin-top: 0; padding-top: 0;" class="menu-container ictpc25">
-    <a href="https://www.hackerrank.com/ictpc25-practice-session" style="text-align: left;" class="spanning-flexboxes"
+<div class="menu-container ictpc25">
+    <a href="https://www.hackerrank.com/ictpc25-practice-session" class="spanning-flexboxes"
         id="practice-ictpc25" target="_blank">
         <span class="corner tl"></span><span class="corner tr"></span>
         <span class="corner bl"></span><span class="corner br"></span>
 
         <img class="icon" src="{{ url_for('static', filename='images/icons/practice.svg') }}" alt="ICTPC25 Practice">
-        <p class="label" style="line-height: 1.0;">ICTPC<i>25</i><br>Practice</p>
+        <p class="label">ICTPC<i>25</i><br>Practice</p>
 
     </a>
-    <a href="https://www.hackerrank.com/ictpc25-competition-session" style="text-align: left;"
+    <a href="https://www.hackerrank.com/ictpc25-competition-session"
         class="spanning-flexboxes" id="competition-ictpc25" target="_blank">
         <span class="corner tl"></span><span class="corner tr"></span>
         <span class="corner bl"></span><span class="corner br"></span>

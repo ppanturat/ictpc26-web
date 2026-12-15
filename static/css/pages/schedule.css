@@ -1,0 +1,176 @@
+/* Schedule page: one box per day, each with a time/event/location table. */
+
+.layout-wrapper {
+  max-width: 900px;
+}
+
+.schedule-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* --- Day box --- */
+.day-box {
+  padding: clamp(20px, 4vw, 30px);
+  border: 1px solid var(--core-white);
+  background-color: transparent;
+  text-align: center;
+}
+
+.day-title-box {
+  margin-bottom: 30px;
+}
+
+.day-title {
+  margin: 0 0 10px;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: bold;
+  color: var(--core-white);
+}
+
+.day-subtitle {
+  margin: 0;
+  font-size: clamp(14px, 2vw, 16px);
+  color: var(--core-white);
+  opacity: 0.8;
+}
+
+/* --- Table (three equal columns) --- */
+.schedule-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: clamp(14px, 2vw, 16px);
+  color: var(--core-white);
+}
+
+.schedule-table th {
+  width: 33.3333%;
+  padding: 20px 10px;
+  border-bottom: 2px solid var(--core-white);
+  text-align: center;
+}
+
+.schedule-table td {
+  padding: 25px 15px;
+  border-bottom: 1px solid var(--white-40);
+  line-height: 1.6;
+  text-align: center;
+  vertical-align: top;
+  word-wrap: break-word;
+}
+
+.schedule-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Time column */
+.schedule-table td:first-child {
+  font-size: 1em;
+  font-weight: bold;
+}
+
+/* Event column: bullet list + remarks */
+.schedule-table ul {
+  margin: 0;
+  padding-left: 20px;
+  text-align: left;
+}
+
+.schedule-table li {
+  margin-bottom: 6px;
+  padding-left: 10px;
+}
+
+.schedule-table p {
+  margin: 12px 0 0;
+  font-size: 0.85em;
+  font-style: italic;
+  line-height: 1.4;
+  opacity: 0.6;
+}
+
+/* --- Mobile: each row becomes a stacked card with labels --- */
+@media (max-width: 768px) {
+  .schedule-table,
+  .schedule-table tbody,
+  .schedule-table tr,
+  .schedule-table td {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .schedule-table thead {
+    display: none;
+  }
+
+  .schedule-table tr {
+    margin-bottom: 40px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--white-20);
+  }
+
+  .schedule-table tr:last-child {
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+
+  .schedule-table td {
+    position: relative;
+    padding: 10px 0;
+    border: none;
+    text-align: center;
+  }
+
+  /* Column label above each value */
+  .schedule-table td::before {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--white-70);
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+
+  .schedule-table td:nth-of-type(1)::before {
+    content: "Time";
+  }
+
+  .schedule-table td:nth-of-type(2)::before {
+    content: "Event";
+  }
+
+  .schedule-table td:nth-of-type(3)::before {
+    content: "Location";
+  }
+
+  .schedule-table td:first-child {
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    font-weight: 600;
+  }
+
+  .schedule-table td:last-child {
+    margin-top: 10px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--white-90);
+  }
+
+  .schedule-table ul {
+    display: inline-block;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  .schedule-table li {
+    padding-left: 0;
+  }
+}

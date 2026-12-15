@@ -1,0 +1,233 @@
+/* Home page: event header, menu grid of square cards and wide link cards. */
+
+/* --- Event header --- */
+#ict-cup-header {
+  margin-top: 30px;
+  font-size: clamp(20px, 4vw, 32px);
+}
+
+#ictpc26-wordmark {
+  display: block;
+  width: clamp(280px, 80vw, 450px);
+  height: auto;
+  margin: 10px auto;
+}
+
+.subtitle {
+  margin: 0 auto 40px;
+  padding: 0 20px;
+  font-size: clamp(14px, 2vw, 16px);
+}
+
+/* --- Menu layout --- */
+/* Single full-width card above the grid (ICTPC26 problem sets) */
+.menu-container-flexbox {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* Grid of square cards: 2 / 3 / 4 columns */
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 40px auto 0;
+  padding: 0 20px 40px;
+}
+
+@media (min-width: 600px) {
+  .menu-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (min-width: 900px) {
+  .menu-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Two wide cards for the previous year (ICTPC25) */
+.menu-container.ictpc25 {
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0 auto 40px;
+  padding-top: 0;
+}
+
+/* --- Cards --- */
+.box,
+.spanning-flexboxes {
+  position: relative;
+  border: 2px solid var(--core-white);
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    background-color 0.2s ease;
+}
+
+/* Square card: icon on top, label at the bottom */
+.box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 12%;
+}
+
+/* Wide card: icon and label side by side */
+.spanning-flexboxes {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1.5rem;
+  text-align: left;
+}
+
+.box:hover,
+.spanning-flexboxes:hover {
+  transform: translateY(-8px);
+}
+
+.box:active,
+.spanning-flexboxes:active {
+  transform: translateY(-2px) scale(0.98);
+  border-color: var(--ictpc-bright-blue);
+  background-color: var(--core-white);
+  transition: transform 0.05s ease;
+}
+
+/* Pressed card: tint the white icon and label to brand blue */
+.box:active .icon,
+.box:active .label,
+.spanning-flexboxes:active .icon,
+.spanning-flexboxes:active .label {
+  filter: brightness(0) saturate(100%) invert(12%) sepia(80%) saturate(5500%) hue-rotate(235deg)
+    brightness(88%) contrast(101%);
+}
+
+/* --- Card content --- */
+.icon {
+  width: 45%;
+  transition: transform 0.3s ease;
+}
+
+.wide-icon {
+  width: 60%;
+  max-height: 40%;
+}
+
+#openchat,
+#devclub {
+  width: 30%;
+}
+
+#ictpc26-pset .icon {
+  min-width: 8%;
+  max-width: 10%;
+}
+
+.ictpc25 .spanning-flexboxes .icon {
+  width: 18%;
+}
+
+.label {
+  margin: 0;
+  font-size: clamp(1.3rem, 1.5rem, 2rem);
+  font-weight: bold;
+  line-height: 1;
+  text-align: left;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* --- Corner squares (home variant: thicker, blue fill) --- */
+.corner {
+  border-width: 1.75px;
+  background-color: var(--ictpc-bright-blue);
+  transition: background-color 0.2s;
+}
+
+.box:active .corner {
+  border-color: var(--ictpc-bright-blue);
+  background-color: var(--core-white);
+}
+
+/* --- Cursor-following glow on grid cards (position set by js/glow.js) --- */
+.menu-container .box,
+.menu-container .spanning-flexboxes {
+  --x-px: calc(var(--x) * 1px);
+  --y-px: calc(var(--y) * 1px);
+}
+
+.menu-container .box::before,
+.menu-container .box::after,
+.menu-container .spanning-flexboxes::before,
+.menu-container .spanning-flexboxes::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: radial-gradient(
+    1000px circle at var(--x-px) var(--y-px),
+    var(--white-15),
+    transparent 20%
+  );
+  pointer-events: none;
+}
+
+.menu-container .box::before,
+.menu-container .spanning-flexboxes::before {
+  z-index: 1;
+}
+
+.menu-container .box::after,
+.menu-container .spanning-flexboxes::after {
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.menu-container .box:hover::after,
+.menu-container .spanning-flexboxes:hover::after {
+  opacity: 1;
+}
+
+/* --- Small screens: stack the ICTPC25 cards, single-line labels --- */
+@media (max-width: 599px) {
+  .menu-container.ictpc25 {
+    grid-template-columns: 1fr;
+  }
+
+  .ictpc25 .spanning-flexboxes .icon {
+    width: 10%;
+  }
+
+  .ictpc25 .spanning-flexboxes .label {
+    font-size: 0;
+  }
+
+  .ictpc25 .spanning-flexboxes .label::after {
+    content: "ICTPC25 Practice";
+    display: block;
+    font-size: clamp(1.5rem, 1.7rem, 2rem);
+  }
+
+  #competition-ictpc25 .label::after {
+    content: "ICTPC25 Competition";
+  }
+}

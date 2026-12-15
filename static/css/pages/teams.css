@@ -1,0 +1,60 @@
+/* Teams page: responsive grid of team cards. */
+
+.layout-wrapper {
+  max-width: 1000px;
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 2px solid var(--white-70);
+  background-color: transparent;
+  text-align: left;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s;
+}
+
+.team-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--core-white);
+  background-color: var(--white-05);
+}
+
+.team-name {
+  margin: 0 0 10px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--core-white);
+}
+
+.program {
+  font-size: 1rem;
+  font-weight: normal;
+  opacity: 0.8;
+}
+
+.member-count {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+.member-ids {
+  margin: 5px 0 0;
+  font-family: "Google Sans Code", monospace;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--core-white);
+}
+

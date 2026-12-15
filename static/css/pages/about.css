@@ -1,0 +1,35 @@
+/* About page: stacked text boxes. */
+
+.title-box {
+  padding: 10px 20px;
+}
+
+/* Corners light up blue while hovering the title */
+.corner {
+  transition: background-color 0.3s;
+}
+
+.title-box:hover .corner {
+  background-color: var(--ictpc-bright-blue);
+}
+
+.content-container {
+  width: 90%;
+  max-width: 800px;
+  margin: 30px auto;
+}
+
+.content-container p:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  margin-bottom: 20px;
+  font-size: clamp(20px, 3vw, 24px);
+}
+
+p {
+  margin-bottom: 15px;
+  font-size: clamp(14px, 2vw, 16px);
+  line-height: 1.6;
+}

@@ -1,0 +1,29 @@
+{# Small reusable UI pieces. Import with:
+   {% from "partials/macros.html" import corners, menu_box, wide_card %} #}
+
+{# Four corner squares. Place inside a position: relative element. #}
+{% macro corners() -%}
+<span class="corner tl"></span><span class="corner tr"></span>
+<span class="corner bl"></span><span class="corner br"></span>
+{%- endmacro %}
+
+{# Square card in the home-page menu grid: icon on top, label below.
+   icon is a file name in static/images/icons/. #}
+{% macro menu_box(id, href, icon, label, external=false, icon_id=none, icon_class="") -%}
+<a href="{{ href }}" class="box" id="{{ id }}"{% if external %} target="_blank"{% endif %}>
+    {{ corners() }}
+    <img class="icon{% if icon_class %} {{ icon_class }}{% endif %}"{% if icon_id %} id="{{ icon_id }}"{% endif %}
+        src="{{ url_for('static', filename='images/icons/' ~ icon) }}" alt="{{ label }}">
+    <p class="label">{{ label }}</p>
+</a>
+{%- endmacro %}
+
+{# Wide card linking to an external page: icon left, label right.
+   label may contain markup; pass it through |safe. #}
+{% macro wide_card(id, href, icon, alt, label) -%}
+<a href="{{ href }}" class="spanning-flexboxes" id="{{ id }}" target="_blank">
+    {{ corners() }}
+    <img class="icon" src="{{ url_for('static', filename='images/icons/' ~ icon) }}" alt="{{ alt }}">
+    <p class="label">{{ label }}</p>
+</a>
+{%- endmacro %}

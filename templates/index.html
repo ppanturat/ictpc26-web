@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% from "partials/macros.html" import menu_box, wide_card %}
 
 {% block style %}
-<link rel="stylesheet" href="{{ url_for('static', filename='index-style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/home.css') }}">
 {% endblock %}
 
 {% block content %}
@@ -11,126 +12,33 @@
 <h5>February 3–4, 2026</h5>
 <p class="subtitle">Faculty of Information and Communication Technology, Mahidol University</p>
 
-<div style="margin: auto; padding-bottom: 0;" class="menu-container-flexbox">
-    <a href="https://www.hackerrank.com/ictpc26" style="text-align: left;" class="spanning-flexboxes"
-        id="ictpc26-pset" target="_blank">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-
-        <img class="icon" src="{{ url_for('static', filename='images/icons/competition.svg') }}"
-            style="min-width: 8% !important; max-width: 10%;" alt="ICTPC26 Problem Sets">
-        <p class="label">All ICTPC<i>26</i><br>Problem Sets<br></p>
-
-    </a>
+<div class="menu-container-flexbox">
+    {{ wide_card("ictpc26-pset", "https://www.hackerrank.com/ictpc26", "competition.svg",
+        "ICTPC26 Problem Sets", "All ICTPC<i>26</i><br>Problem Sets<br>"|safe) }}
 </div>
 
-<div class="menu-container" style="margin-bottom: 0;">
-    <a href="{{ url_for('about') }}" class="box" id="about-box">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" src="{{ url_for('static', filename='images/icons/about.svg') }}" alt="About">
-        <p class="label">About</p>
-    </a>
-
-    <a href="{{ url_for('rules') }}" class="box" id="rules-box">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" src="{{ url_for('static', filename='images/icons/rules.svg') }}" alt="Rules">
-        <p class="label">Rules</p>
-    </a>
-
-    <a href="{{ url_for('teams') }}" class="box" id="teams-box">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" src="{{ url_for('static', filename='images/icons/teams.svg') }}" alt="Teams">
-        <p class="label">Teams</p>
-    </a>
-
-    <a href="{{ url_for('scores') }}" class="box" id="scores-box">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" src="{{ url_for('static', filename='images/icons/scores.svg') }}" alt="Scores">
-        <p class="label">Scores</p>
-    </a>
-
-    <a href="" class="box" id="practice-box" style="display: none;">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" src="{{ url_for('static', filename='images/icons/practice.svg') }}" alt="Practice">
-        <p class="label">Practice</p>
-    </a>
-
-    <a href="" class="box" id="competition-box" style="display: none;">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" src="{{ url_for('static', filename='images/icons/competition.svg') }}" alt="Competition">
-        <p class="label">Competition</p>
-    </a>
-
-    <a href="" class="box" id="photos-box" style="display: none;">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" src="{{ url_for('static', filename='images/icons/photos.svg') }}" alt="Photos">
-        <p class="label">Photos</p>
-    </a>
-
-    <a href="{{ url_for('schedule') }}" class="box" id="schedule-box">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" src="{{ url_for('static', filename='images/icons/schedule.svg') }}" alt="Schedule">
-        <p class="label">Schedule</p>
-    </a>
-
-    <a href="https://line.me/ti/g2/AswkihiNYWevjxdLcF0wANZjc2bFNKpyooOHsg?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
-        class="box" id="openchat-box" target="_blank">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" id="openchat" src="{{ url_for('static', filename='images/icons/openchat.svg') }}"
-            alt="OpenChat">
-        <p class="label">OpenChat</p>
-    </a>
-
-    <a href="https://www.instagram.com/smo.muict?igsh=MTQ5ODl4YWR6Y3lubA==" class="box" id="smo-box" target="_blank">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon wide-icon" id="smo" src="{{ url_for('static', filename='images/icons/smo.svg') }}"
-            alt="SMO MUICT">
-        <p class="label">SMO MUICT</p>
-    </a>
-
-    <a href="https://www.instagram.com/muict_devclub?igsh=czF4NGlhNGY0eHJ0" class="box" id="devclub-box"
-        target="_blank">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" id="devclub" src="{{ url_for('static', filename='images/icons/devclub.svg') }}"
-            alt="Dev Club">
-        <p class="label">Dev Club</p>
-    </a>
+<div class="menu-container">
+    {{ menu_box("about-box", url_for("about"), "about.svg", "About") }}
+    {{ menu_box("rules-box", url_for("rules"), "rules.svg", "Rules") }}
+    {{ menu_box("teams-box", url_for("teams"), "teams.svg", "Teams") }}
+    {{ menu_box("scores-box", url_for("scores"), "scores.svg", "Scores") }}
+    {{ menu_box("schedule-box", url_for("schedule"), "schedule.svg", "Schedule") }}
+    {{ menu_box("openchat-box",
+        "https://line.me/ti/g2/AswkihiNYWevjxdLcF0wANZjc2bFNKpyooOHsg?utm_source=invitation&utm_medium=link_copy&utm_campaign=default",
+        "openchat.svg", "OpenChat", external=true, icon_id="openchat") }}
+    {{ menu_box("smo-box", "https://www.instagram.com/smo.muict?igsh=MTQ5ODl4YWR6Y3lubA==",
+        "smo.svg", "SMO MUICT", external=true, icon_id="smo", icon_class="wide-icon") }}
+    {{ menu_box("devclub-box", "https://www.instagram.com/muict_devclub?igsh=czF4NGlhNGY0eHJ0",
+        "devclub.svg", "Dev Club", external=true, icon_id="devclub") }}
 </div>
 
-<div style="margin-top: 0; padding-top: 0;" class="menu-container ictpc25">
-    <a href="https://www.hackerrank.com/ictpc25-practice-session" style="text-align: left;" class="spanning-flexboxes"
-        id="practice-ictpc25" target="_blank">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-
-        <img class="icon" src="{{ url_for('static', filename='images/icons/practice.svg') }}" alt="ICTPC25 Practice">
-        <p class="label" style="line-height: 1.0;">ICTPC<i>25</i><br>Practice</p>
-
-    </a>
-    <a href="https://www.hackerrank.com/ictpc25-competition-session" style="text-align: left;"
-        class="spanning-flexboxes" id="competition-ictpc25" target="_blank">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-
-        <img class="icon" src="{{ url_for('static', filename='images/icons/competition.svg') }}"
-            alt="ICTPC25 Competition">
-        <p class="label">ICTPC<i>25</i><br>Competition</p>
-
-    </a>
+{# Links to the previous year's contests #}
+<div class="menu-container ictpc25">
+    {{ wide_card("practice-ictpc25", "https://www.hackerrank.com/ictpc25-practice-session", "practice.svg",
+        "ICTPC25 Practice", "ICTPC<i>25</i><br>Practice"|safe) }}
+    {{ wide_card("competition-ictpc25", "https://www.hackerrank.com/ictpc25-competition-session", "competition.svg",
+        "ICTPC25 Competition", "ICTPC<i>25</i><br>Competition"|safe) }}
 </div>
 
-<script src="{{ url_for('static', filename='glow.js') }}"></script>
-<script src="{{ url_for('static', filename='countdown.js') }}"></script>
-
+<script src="{{ url_for('static', filename='js/glow.js') }}"></script>
 {% endblock %}

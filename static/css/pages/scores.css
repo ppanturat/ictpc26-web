@@ -1,0 +1,20 @@
+/* Scores page: only the header. The scoreboard itself is styled by
+   static/scoreboard/style_domjudge.css (DOMjudge export). */
+
+.layout-wrapper {
+  max-width: 900px;
+}
+
+.title-box {
+  margin-bottom: 60px;
+}
+
+.main-title {
+  color: var(--core-white);
+}
+
+/* DOMjudge's popups (submissions, team details) expect dark text on their
+   white background, but this site's body text is white. */
+.modal-content {
+  color: var(--core-black);
+}

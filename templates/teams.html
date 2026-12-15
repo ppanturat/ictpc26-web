@@ -1,30 +1,15 @@
-{% extends "base.html" %}
-
-{% block body_class %}theme-black{% endblock %}
-
-{% block header_image %}
-{{ url_for('static', filename='images/bg-black.png') }}
-{% endblock %}
+{% extends "layouts/page.html" %}
 
 {% block style %}
-<link rel="stylesheet" href="{{ url_for('static', filename='teams-style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/teams.css') }}">
 {% endblock %}
 
-{% block content %}
+{% block page_title %}{% if teams is not none %}{{ teams|length }} {% endif %}Teams{% endblock %}
 
-<div class="layout-wrapper">
-    <a href="{{ url_for('home') }}" class="back-btn">
-        <img class="icon" src="{{ url_for('static', filename='images/icons/arrow_back.svg') }}" alt="Go back">
-        Back</a>
-</div>
-
-<div class="title-box">
-    <span class="corner tl"></span><span class="corner tr"></span>
-    <span class="corner bl"></span><span class="corner br"></span>
-
-    <h1 class="main-title">{{ teams|length }} Teams</h1>
-</div>
-
+{% block page_content %}
+{% if error %}
+<p class="teams-error">{{ error }}</p>
+{% else %}
 <div class="teams-grid">
 
     {% for team in teams %}
@@ -43,6 +28,5 @@
     {% endfor %}
 
 </div>
-
-<div style="height: 60px;"></div>
+{% endif %}
 {% endblock %}

@@ -1,29 +1,12 @@
-{% extends "base.html" %}
-
-{% block body_class %}theme-black{% endblock %}
-
-{% block header_image %}
-{{ url_for('static', filename='images/bg-black.png') }}
-{% endblock %}
+{% extends "layouts/page.html" %}
 
 {% block style %}
-<link rel="stylesheet" href="{{ url_for('static', filename='about-style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/pages/about.css') }}">
 {% endblock %}
 
-{% block content %}
+{% block page_title %}About{% endblock %}
 
-<div class="layout-wrapper">
-    <a href="{{ url_for('home') }}" class="back-btn">
-        <img class="icon" src="{{ url_for('static', filename='images/icons/arrow_back.svg') }}" alt="Go back">
-        Back</a>
-</div>
-
-<div class="title-box">
-    <span class="corner tl"></span><span class="corner tr"></span>
-    <span class="corner bl"></span><span class="corner br"></span>
-    <h1 class="main-title">About</h1>
-</div>
-
+{% block page_content %}
 <div class="content-container">
     <h2 class="section-title">About ICT Cup</h2>
     <p>
@@ -36,7 +19,7 @@
 <div class="content-container">
     <h2 class="section-title">About ICTPC26 and Dev Club</h2>
     <p>
-        <strong><em>ICTPC (ICT Programming Competition)</strong></em> is inspired by the ICPC, which is the world's
+        <strong><em>ICTPC (ICT Programming Competition)</em></strong> is inspired by the ICPC, which is the world's
         oldest,
         largest, and most prestigious algorithmic competition for university students. ICTPC is simplified
         to also be accessible for beginners.
@@ -46,7 +29,7 @@
         build the computational thinking skills needed for future courses and bigger stages, including ICPC!
     </p>
     <p>
-        <strong><em>Dev Club</strong></em>, in association with the Faculty of Information and Communication
+        <strong><em>Dev Club</em></strong>, in association with the Faculty of Information and Communication
         Technology, Mahidol
         University,
         is a student club under the Faculty of ICT at Mahidol University. It serves as a hub and learning space
@@ -54,6 +37,4 @@
         project management, and game development, providing a real-world working environment.
     </p>
 </div>
-
-<div style="height: 60px;"></div>
 {% endblock %}

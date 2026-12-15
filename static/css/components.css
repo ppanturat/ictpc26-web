@@ -1,0 +1,102 @@
+/*
+ * Reusable components: back button, page header (title box), corner
+ * squares, bordered content box and the bottom spacer.
+ * Page stylesheets only override what differs per page.
+ */
+
+/* --- Back button --- */
+.back-btn {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 60px;
+  margin-left: max(20px, 10vw);
+  padding: 6px 12px;
+  border: none;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--core-black);
+  background-color: var(--core-white);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.back-btn:hover {
+  transform: translateY(-4px);
+}
+
+.back-btn:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
+/* --- Page header: back button row + boxed title --- */
+.layout-wrapper {
+  width: 90%;
+  max-width: 800px;
+  margin: 40px auto 0;
+  text-align: left;
+}
+
+.layout-wrapper .back-btn {
+  margin: 0;
+}
+
+.title-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: fit-content;
+  margin: 20px auto 50px;
+  padding: 10px 23px;
+  border: 1px solid var(--core-white);
+}
+
+.main-title {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 45px);
+  font-weight: bold;
+}
+
+/* --- Corner squares (place four inside a position: relative box) --- */
+.corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--core-white);
+  background-color: var(--core-black);
+}
+
+.tl {
+  top: -5px;
+  left: -5px;
+}
+
+.tr {
+  top: -5px;
+  right: -5px;
+}
+
+.bl {
+  bottom: -5px;
+  left: -5px;
+}
+
+.br {
+  bottom: -5px;
+  right: -5px;
+}
+
+/* --- Bordered text box --- */
+.content-container {
+  box-sizing: border-box;
+  padding: clamp(20px, 4vw, 40px);
+  border: 2px solid var(--core-white);
+  text-align: left;
+}
+
+.section-title {
+  font-weight: bold;
+}
+
+/* --- Empty space at the bottom of sub-pages --- */
+.page-end-spacer {
+  height: 60px;
+}

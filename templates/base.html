@@ -23,6 +23,7 @@
     <meta name="description"
         content="The official website for ICTPC26, a competitive programming event exclusively for ICT and DST students. View registered teams, competition schedule, and essential competition guidelines.">
 
+    {# Bootstrap: CSS reset for every page, plus the grid/table/badge/modal classes used by the scoreboard. #}
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/colors.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
@@ -38,23 +39,7 @@
             alt="Background">
     </div>
 
-    <div class="marquee-container">
-        <div class="marquee-wrapper">
-            <div class="track-left">
-                <p>\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};
-                </p>
-            </div>
-        </div>
-
-        <a href="{{ url_for('home') }}"><img id="top-logos"
-                src="{{ url_for('static', filename='images/top-logos.svg') }}" alt="ICTPC Logos"></a>
-
-        <div class="marquee-wrapper">
-            <div class="track-right">
-                <p>\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};\(&gt;]{|:-)~.=&lt;};
-            </div>
-        </div>
-    </div>
+    {% include "partials/marquee.html" %}
 
     {% block content %}{% endblock %}
 

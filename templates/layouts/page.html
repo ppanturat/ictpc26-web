@@ -1,0 +1,27 @@
+{#- Layout for every sub-page: black theme, back button and boxed title.
+    Blocks: page_title, page_content, page_end (bottom spacer), page_scripts. -#}
+{% extends "base.html" %}
+{% from "partials/macros.html" import corners %}
+
+{% block body_class %}theme-black{% endblock %}
+
+{% block header_image %}{{ url_for('static', filename='images/bg-black.png') }}{% endblock %}
+
+{% block content %}
+<div class="layout-wrapper">
+    <a href="{{ url_for('home') }}" class="back-btn">
+        <img class="icon" src="{{ url_for('static', filename='images/icons/arrow_back.svg') }}" alt="Go back">
+        Back</a>
+</div>
+
+<div class="title-box">
+    {{ corners() }}
+    <h1 class="main-title">{% block page_title %}{% endblock %}</h1>
+</div>
+
+{% block page_content %}{% endblock %}
+
+{% block page_end %}<div class="page-end-spacer"></div>{% endblock %}
+
+{% block page_scripts %}{% endblock %}
+{% endblock %}

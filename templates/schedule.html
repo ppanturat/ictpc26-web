@@ -1,29 +1,12 @@
-{% extends "base.html" %}
-
-{% block body_class %}theme-black{% endblock %}
-
-{% block header_image %}
-{{ url_for('static', filename='images/bg-black.png') }}
-{% endblock %}
+{% extends "layouts/page.html" %}
 
 {% block style %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/schedule.css') }}">
 {% endblock %}
 
-{% block content %}
+{% block page_title %}Schedule{% endblock %}
 
-<div class="layout-wrapper">
-    <a href="{{ url_for('home') }}" class="back-btn">
-        <img class="icon" src="{{ url_for('static', filename='images/icons/arrow_back.svg') }}" alt="Go back">
-        Back</a>
-</div>
-
-<div class="title-box">
-    <span class="corner tl"></span><span class="corner tr"></span>
-    <span class="corner bl"></span><span class="corner br"></span>
-    <h1 class="main-title">Schedule</h1>
-</div>
-
+{% block page_content %}
 <div class="schedule-container">
 
     <div class="day-box">
@@ -102,6 +85,4 @@
     </div>
 
 </div>
-
-<div class="page-end-spacer"></div>
 {% endblock %}

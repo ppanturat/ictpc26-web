@@ -1,0 +1,18 @@
+{# Scrolling symbol marquee with the event logo (links home) in the middle. #}
+{% set marquee_text = "\\(>]{|:-)~.=<};" * 16 %}
+<div class="marquee-container">
+    <div class="marquee-wrapper">
+        <div class="track-left">
+            <p>{{ marquee_text }}</p>
+        </div>
+    </div>
+
+    <a href="{{ url_for('home') }}"><img id="top-logos" src="{{ url_for('static', filename='images/top-logos.svg') }}"
+            alt="ICTPC Logos"></a>
+
+    <div class="marquee-wrapper">
+        <div class="track-right">
+            <p>{{ marquee_text }}</p>
+        </div>
+    </div>
+</div>

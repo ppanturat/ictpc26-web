@@ -1,9 +1,10 @@
 """ICTPC26 event website (archived).
 
 A small Flask app that serves the event pages. Every page is a static
-template except /teams, which lists the registered teams from a published
-Google Sheet (CSV), falling back to a saved snapshot (static/data/teams.csv)
-if the sheet is unavailable.
+template except /teams, which lists the registered teams from a saved,
+masked snapshot (static/data/teams.csv). If SHEET_URL is set, the list is
+read from that published Google Sheet (CSV) instead, with the snapshot as
+fallback.
 """
 
 from __future__ import annotations
@@ -19,14 +20,9 @@ from typing import TypedDict
 import requests
 from flask import Flask, render_template
 
-# Published-to-web CSV of the team registration sheet. Override with the
-# SHEET_URL environment variable (see .env.example).
-DEFAULT_SHEET_URL = (
-    "https://docs.google.com/spreadsheets/d/e/"
-    "2PACX-1vSudT3DGFue2LrgIApc93JtG4LVBvjsGtajuasn7coYEfUdQN4Vh1D-mRq0Lt3sN4501NFkRP2AtrEW"
-    "/pub?output=csv"
-)
-SHEET_URL = os.environ.get("SHEET_URL", DEFAULT_SHEET_URL)
+# Optional published-to-web CSV URL of the team registration sheet (see
+# .env.example). When empty, /teams is served from the snapshot only.
+SHEET_URL = os.environ.get("SHEET_URL", "").strip()
 SHEET_TIMEOUT_SECONDS = 10
 CACHE_TTL_SECONDS = 5 * 60
 MAX_TEAM_SIZE = 3
@@ -37,8 +33,8 @@ TEAMS_ERROR_MESSAGE = "The team list couldn't be loaded right now. Please try ag
 app = Flask(__name__)
 logger = logging.getLogger(__name__)
 
-# Masked copy of the sheet, used when the live sheet can't be read.
-# Regenerate with: python scripts/snapshot_teams.py
+# Masked copy of the sheet: the team list when SHEET_URL is not set, and the
+# fallback when it can't be read. Regenerate with scripts/snapshot_teams.py.
 SNAPSHOT_PATH = Path(app.root_path) / "static" / "data" / "teams.csv"
 
 
@@ -102,6 +98,8 @@ def parse_teams_csv(text: str) -> list[Team]:
 
 def download_sheet_csv() -> str:
     """Download the sheet as CSV text. Raises requests.RequestException on failure."""
+    if not SHEET_URL:
+        raise requests.RequestException("SHEET_URL is not set")
     response = requests.get(SHEET_URL, timeout=SHEET_TIMEOUT_SECONDS)
     response.raise_for_status()
     response.encoding = "utf-8"  # the sheet contains Thai text and emoji
@@ -126,11 +124,16 @@ _teams_cache: dict = {"teams": None, "fetched_at": 0.0}
 
 
 def get_teams() -> list[Team] | None:
-    """Return the team list, cached in memory for CACHE_TTL_SECONDS.
+    """Return the team list.
 
-    If the live sheet can't be read, falls back to the last good list (even
-    if stale), then to the saved snapshot. Returns None only if all fail.
+    Without SHEET_URL this is the saved snapshot. With it, the sheet is read
+    and cached in memory for CACHE_TTL_SECONDS; if it can't be read, falls
+    back to the last good list (even if stale), then to the snapshot.
+    Returns None only if every source fails.
     """
+    if not SHEET_URL:
+        return load_snapshot()
+
     is_fresh = time.monotonic() - _teams_cache["fetched_at"] < CACHE_TTL_SECONDS
     if _teams_cache["teams"] is not None and is_fresh:
         return _teams_cache["teams"]
@@ -178,7 +181,7 @@ def scores() -> str:
 
 @app.route("/teams")
 def teams() -> str:
-    """Registered teams, from the Google Sheet (or the saved snapshot)."""
+    """Registered teams, from the saved snapshot (or the Google Sheet if SHEET_URL is set)."""
     team_list = get_teams()
     if team_list is None:
         return render_template("teams.html", teams=None, error=TEAMS_ERROR_MESSAGE)

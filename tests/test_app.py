@@ -28,18 +28,35 @@ def reset_cache():
 
 
 @pytest.fixture
+def sheet_url(monkeypatch):
+    """Configure a (fake) live sheet; by default SHEET_URL is unset."""
+    monkeypatch.setattr(site, "SHEET_URL", "https://sheet.example/pub?output=csv")
+
+
+@pytest.fixture
 def client():
     site.app.config["TESTING"] = True
     return site.app.test_client()
 
 
 @pytest.mark.parametrize("path", ["/", "/about", "/rules", "/schedule", "/teams", "/scores"])
-def test_every_page_returns_200(client, path):
-    with mock.patch("app.requests.get", return_value=fake_response(SAMPLE_SHEET)):
+def test_every_page_returns_200(client, path, monkeypatch):
+    monkeypatch.setattr(site, "SHEET_URL", "")
+    with mock.patch("app.requests.get", side_effect=AssertionError("no network without SHEET_URL")):
         assert client.get(path).status_code == 200
 
 
-def test_teams_page_lists_sorted_teams_with_masked_ids(client):
+def test_teams_page_uses_snapshot_when_sheet_url_is_unset(client, monkeypatch):
+    monkeypatch.setattr(site, "SHEET_URL", "")
+    with mock.patch("app.requests.get") as get:
+        html = client.get("/teams").get_data(as_text=True)
+
+    get.assert_not_called()
+    assert f"{len(site.load_snapshot())} Teams" in html
+    assert "xxx" in html
+
+
+def test_teams_page_lists_sorted_teams_with_masked_ids(client, sheet_url):
     with mock.patch("app.requests.get", return_value=fake_response(SAMPLE_SHEET)) as get:
         html = client.get("/teams").get_data(as_text=True)
 
@@ -51,7 +68,7 @@ def test_teams_page_lists_sorted_teams_with_masked_ids(client):
     assert "6788123" not in html and "6688001" not in html
 
 
-def test_teams_page_falls_back_to_snapshot_then_shows_error(client, tmp_path):
+def test_teams_page_falls_back_to_snapshot_then_shows_error(client, sheet_url, tmp_path):
     down = mock.patch("app.requests.get", side_effect=requests.ConnectionError("sheet unavailable"))
 
     with down:

@@ -24,18 +24,19 @@ on [DOMjudge](https://www.domjudge.org/). Forty-three teams registered.
 | About    | `/about`    | What ICT Cup, ICTPC and Dev Club are.                                                                                                     |
 | Rules    | `/rules`    | Rules and guidelines in tabs (sidebar on desktop, Previous/Next buttons on mobile).                                                       |
 | Schedule | `/schedule` | Practice day and competition day timetables.                                                                                              |
-| Teams    | `/teams`    | Registered teams, read live from a published Google Sheet (student IDs masked, e.g. `6688xxx`).                                           |
+| Teams    | `/teams`    | The 43 registered teams, from a saved snapshot of the registration sheet (student IDs masked, e.g. `6688xxx`).                            |
 | Scores   | `/scores`   | The final scoreboard exported from DOMjudge. Click a problem cell for that team's submissions, or a team name for team details.           |
 
 ### Teams data
 
-`/teams` downloads the registration sheet as CSV (10 s timeout) and caches the parsed list in memory for
-five minutes. If the sheet can't be read, the site uses the last good list, then the saved snapshot in
-`static/data/teams.csv`, so the archive keeps working if the sheet is taken down. If all of these fail,
-the page shows a short message instead of an error.
+For the archive, `/teams` is served from `static/data/teams.csv`, a snapshot of the registration Google
+Sheet the site read live during the event. It holds only the columns the page uses, with IDs already
+masked, because everything under `static/` is publicly downloadable.
 
-The snapshot holds only the columns the page uses, with IDs already masked, because everything under
-`static/` is publicly downloadable. Regenerate it with:
+If `SHEET_URL` is set (see [Environment variables](#environment-variables)), `/teams` reads that published
+sheet instead, with a 10 s timeout and a five-minute in-memory cache. If the sheet can't be read, it falls
+back to the last good list, then to the snapshot; if every source fails, the page shows a short message
+instead of an error. With `SHEET_URL` set, regenerate the snapshot with:
 
 ```sh
 python scripts/snapshot_teams.py
@@ -47,7 +48,7 @@ python scripts/snapshot_teams.py
 - **Plain CSS and JavaScript**: no build step; Bootstrap 5 (CDN) supplies the CSS reset and the
   scoreboard's grid, table and modal styles
 - **DOMjudge 9** static scoreboard export, with jQuery, the Bootstrap JS bundle and Font Awesome
-- **Google Sheets** (published CSV) as the team registration database
+- **Google Sheets** (published CSV) for team registrations during the event; a CSV snapshot now
 - **Vercel** for hosting
 - **pytest**, **ruff** and **prettier** for tests, linting and formatting
 
@@ -55,9 +56,9 @@ python scripts/snapshot_teams.py
 
 ```
 .
-├── app.py                      # Flask app: routes + Google Sheet loading/caching
+├── app.py                      # Flask app: routes + team list (snapshot or sheet)
 ├── scripts/
-│   └── snapshot_teams.py       # writes static/data/teams.csv from the live sheet
+│   └── snapshot_teams.py       # writes static/data/teams.csv from SHEET_URL
 ├── templates/
 │   ├── base.html               # <head>, header image, marquee
 │   ├── layouts/page.html       # sub-page layout: back button + boxed title
@@ -103,9 +104,9 @@ npx prettier --check .           # CSS and JS only; templates are excluded
 
 ## Environment variables
 
-| Variable    | Required | Description                                                                                                 |
-| ----------- | -------- | ----------------------------------------------------------------------------------------------------------- |
-| `SHEET_URL` | No       | Published-to-web CSV URL of the team registration sheet. Defaults to the ICTPC26 sheet. See `.env.example`. |
+| Variable    | Required | Description                                                                                                                                   |
+| ----------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SHEET_URL` | No       | Published-to-web CSV URL of the team registration sheet. When unset (the default), `/teams` uses `static/data/teams.csv`. See `.env.example`. |
 
 Flask does not read `.env` unless `python-dotenv` is installed, so either install it or set the variable
 in your shell (`export SHEET_URL=...`, or `$env:SHEET_URL = "..."` in PowerShell).
@@ -116,7 +117,7 @@ in your shell (`export SHEET_URL=...`, or `$env:SHEET_URL = "..."` in PowerShell
 `/static/...`, to the Flask app. Vercel installs dependencies from `requirements.txt`.
 
 1. Import the repository in Vercel (or run `vercel` from the project root).
-2. Optionally set `SHEET_URL` under _Project → Settings → Environment Variables_.
+2. No environment variables are required. Set `SHEET_URL` under _Project → Settings → Environment Variables_ only to read a live sheet.
 3. With the Vercel Git integration, each push to the production branch redeploys the site.
 
 ## Notes on the scoreboard export

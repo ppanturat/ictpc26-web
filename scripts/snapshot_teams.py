@@ -5,7 +5,7 @@ Google Sheet can't be read. Only the columns the site uses are kept, and
 student IDs are masked before writing, because files under static/ are
 publicly downloadable.
 
-Usage (from the repository root):
+Usage (from the repository root, with SHEET_URL set):
     python scripts/snapshot_teams.py
 """
 
@@ -18,7 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app import MAX_TEAM_SIZE, SNAPSHOT_PATH, download_sheet_csv, mask_student_id, parse_teams_csv  # noqa: E402
+from app import MAX_TEAM_SIZE, SHEET_URL, SNAPSHOT_PATH, download_sheet_csv, mask_student_id, parse_teams_csv  # noqa: E402
 
 COLUMNS = ["Team Name"] + [
     f"Member {n} {field}" for n in range(1, MAX_TEAM_SIZE + 1) for field in ("ID", "Program")
@@ -26,6 +26,8 @@ COLUMNS = ["Team Name"] + [
 
 
 def main() -> None:
+    if not SHEET_URL:
+        sys.exit("Set SHEET_URL to the sheet's published CSV URL first (see .env.example).")
     text = download_sheet_csv()
     parse_teams_csv(text)  # raises ValueError if this isn't the registration sheet
 

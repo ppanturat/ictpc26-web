@@ -20,7 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app import MAX_TEAM_SIZE, SNAPSHOT_PATH, download_sheet_csv, mask_student_id, parse_teams_csv  # noqa: E402
 
-COLUMNS = ["Team Name"] + [f"Member {n} {field}" for n in range(1, MAX_TEAM_SIZE + 1) for field in ("ID", "Program")]
+COLUMNS = ["Team Name"] + [
+    f"Member {n} {field}" for n in range(1, MAX_TEAM_SIZE + 1) for field in ("ID", "Program")
+]
 
 
 def main() -> None:

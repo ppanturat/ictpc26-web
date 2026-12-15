@@ -2,7 +2,17 @@
 // buttons (mobile) both switch which .tab-content section is visible.
 // openTab() and changeTab() are called from onclick attributes in rules.html.
 
-const tabList = ["Team", "Guidelines", "Competition", "Judgment", "Ranking", "Inquiries", "Hardware", "Software", "Awards"]
+const tabList = [
+    "Team",
+    "Guidelines",
+    "Competition",
+    "Judgment",
+    "Ranking",
+    "Inquiries",
+    "Hardware",
+    "Software",
+    "Awards",
+]
 let currentIndex = 0
 
 function openTab(tabName) {
@@ -29,7 +39,8 @@ function updateUI() {
 
     // Hide Previous on the first tab and Next on the last
     document.querySelector(".prev-btn").style.visibility = currentIndex === 0 ? "hidden" : "visible"
-    document.querySelector(".next-btn").style.visibility = currentIndex === tabList.length - 1 ? "hidden" : "visible"
+    document.querySelector(".next-btn").style.visibility =
+        currentIndex === tabList.length - 1 ? "hidden" : "visible"
 }
 
 document.addEventListener("DOMContentLoaded", updateUI)

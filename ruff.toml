@@ -1,0 +1,8 @@
+# Python lint/format config (ruff). Run: ruff check . && ruff format .
+line-length = 110
+target-version = "py312"
+extend-exclude = [".venv"]
+
+[lint]
+# pycodestyle, pyflakes, isort, pyupgrade, bugbear, simplify
+select = ["E", "F", "I", "UP", "B", "SIM"]

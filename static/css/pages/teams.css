@@ -58,7 +58,6 @@
   color: var(--core-white);
 }
 
-
 /* Shown instead of the grid when the team list cannot be loaded */
 .teams-error {
   width: 90%;

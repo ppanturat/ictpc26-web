@@ -1,0 +1,9 @@
+# Jinja templates: prettier does not understand {% %} / {{ }} syntax
+templates/
+*.html
+
+# Third-party / generated files, kept as delivered
+static/scoreboard/
+static/data/
+
+.venv/

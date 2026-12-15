@@ -182,11 +182,7 @@
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: radial-gradient(
-    1000px circle at var(--x-px) var(--y-px),
-    var(--white-15),
-    transparent 20%
-  );
+  background: radial-gradient(1000px circle at var(--x-px) var(--y-px), var(--white-15), transparent 20%);
   pointer-events: none;
 }
 

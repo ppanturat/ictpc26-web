@@ -10,11 +10,11 @@ Mahidol University, held as part of the faculty's _ICT Cup 2025_ together with D
 Teams of one to three students had three hours to solve 26 problems in C, C++, Python or Java, judged
 on [DOMjudge](https://www.domjudge.org/). Forty-three teams registered.
 
-<!-- TODO: add the screenshots to docs/screenshots/ -->
+<!-- TODO: add docs/screenshots/home.png -->
 
 ![Home page](docs/screenshots/home.png)
 
-![Final scoreboard](docs/screenshots/scores.png)
+![Final scoreboard with a team's submissions for one problem](docs/screenshots/scores.png)
 
 ## What the site does
 

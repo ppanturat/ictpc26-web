@@ -53,27 +53,6 @@
         <p class="label">Scores</p>
     </a>
 
-    <a href="" class="box" id="practice-box" style="display: none;">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" src="{{ url_for('static', filename='images/icons/practice.svg') }}" alt="Practice">
-        <p class="label">Practice</p>
-    </a>
-
-    <a href="" class="box" id="competition-box" style="display: none;">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" src="{{ url_for('static', filename='images/icons/competition.svg') }}" alt="Competition">
-        <p class="label">Competition</p>
-    </a>
-
-    <a href="" class="box" id="photos-box" style="display: none;">
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <img class="icon" src="{{ url_for('static', filename='images/icons/photos.svg') }}" alt="Photos">
-        <p class="label">Photos</p>
-    </a>
-
     <a href="{{ url_for('schedule') }}" class="box" id="schedule-box">
         <span class="corner tl"></span><span class="corner tr"></span>
         <span class="corner bl"></span><span class="corner br"></span>
@@ -131,6 +110,5 @@
 </div>
 
 <script src="{{ url_for('static', filename='js/glow.js') }}"></script>
-<script src="{{ url_for('static', filename='js/countdown.js') }}"></script>
 
 {% endblock %}

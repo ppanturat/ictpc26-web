@@ -11,36 +11,6 @@ a > .label {
     /* box-sizing: border-box; */
 }
 
-#register {
-    border-color: var(--ictpc-bright-blue);
-    background-color: var(--core-white);
-    color: var(--ictpc-bright-blue);
-}
-
-.reg-brand {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-#register .icon {
-    width: 80%;
-}
-
-#register .label {
-    font-size: 2.5rem;
-    line-height: 1.2;
-}
-
-#register .label:last-child {
-    font-size: 1rem;
-    font-weight: normal;
-    padding: 0;
-    line-height: normal;
-}
-
-.cta-box,
-a.cta-box,
 .spanning-flexboxes,
 a.spanning-flexboxes {
     padding: 1.5rem;
@@ -59,12 +29,10 @@ a.spanning-flexboxes {
         background-color 0.2s ease;
 }
 
-.cta-box:hover,
 .spanning-flexboxes:hover {
     transform: translateY(-8px);
 }
 
-.cta-box:active,
 .spanning-flexboxes:active {
     transform: translateY(-2px) scale(0.98);
     background-color: var(--core-white);
@@ -179,8 +147,6 @@ a.box {
 /* --- INTERACTION EFFECTS --- */
 .box:active .icon,
 .box:active .label,
-.cta-box:active .icon,
-.cta-box:active .label,
 #practice-ictpc25:active .icon,
 #practice-ictpc25:active .label,
 #competition-ictpc25:active .icon,
@@ -220,8 +186,7 @@ a.box {
     right: -5px;
 }
 
-.box:active .corner,
-.cta-box:active .corner {
+.box:active .corner {
     border-color: var(--ictpc-bright-blue);
     background-color: var(--core-white);
 }
@@ -332,63 +297,5 @@ a.box {
 
     #competition-ictpc25 .label::after {
         content: "ICTPC25 Competition";
-    }
-}
-
-/* COUNTDOWN TIMER */
-#register-content {
-    display: flex;
-    width: 100%;
-    align-items: center;
-}
-
-#countdown-container {
-    text-align: center;
-    border-left: 1px solid var(--ictpc-bright-blue);
-    padding-left: 5%;
-    margin-left: auto;
-}
-
-#countdown-container #timer {
-    font-family: "Google Sans Code";
-    font-weight: 600;
-    font-size: clamp(1.2rem, 1.8rem, 2rem) !important;
-    color: var(--ictpc-bright-blue);
-    letter-spacing: -1.5px;
-}
-
-#register .half-section {
-    display: flex;
-    flex-direction: row;
-}
-
-@media (max-width: 599px) {
-    #register-content {
-        flex-direction: column;
-        justify-items: center;
-        text-align: center;
-        gap: 1rem;
-    }
-
-    #countdown-container {
-        border-left: none;
-        border-top: 1px solid var(--ictpc-bright-blue);
-        padding-top: 1rem;
-        padding-left: 0;
-        margin-left: 0;
-        width: 90%;
-    }
-
-    #register .label {
-        font-size: 1.8rem;
-    }
-
-    #timer {
-        margin-left: 0;
-        font-size: 1.5rem !important;
-    }
-
-    #register .icon {
-        width: 120%;
     }
 }

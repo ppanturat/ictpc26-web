@@ -2,7 +2,8 @@
 
 A small Flask app that serves the event pages. Every page is a static
 template except /teams, which lists the registered teams from a published
-Google Sheet (CSV).
+Google Sheet (CSV), falling back to a saved snapshot (static/data/teams.csv)
+if the sheet is unavailable.
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import io
 import logging
 import os
 import time
+from pathlib import Path
 from typing import TypedDict
 
 import requests
@@ -34,6 +36,10 @@ TEAMS_ERROR_MESSAGE = "The team list couldn't be loaded right now. Please try ag
 
 app = Flask(__name__)
 logger = logging.getLogger(__name__)
+
+# Masked copy of the sheet, used when the live sheet can't be read.
+# Regenerate with: python scripts/snapshot_teams.py
+SNAPSHOT_PATH = Path(app.root_path) / "static" / "data" / "teams.csv"
 
 
 class Team(TypedDict):
@@ -63,9 +69,16 @@ def parse_teams_csv(text: str) -> list[Team]:
     (e.g. "u6788123") is removed, and IDs are masked with mask_student_id()
     because this is a public archive. A team's program is the sorted,
     comma-separated set of its members' programs.
+
+    Raises ValueError if the text doesn't look like the registration sheet
+    (e.g. an HTML error page returned instead of the CSV).
     """
+    reader = csv.DictReader(io.StringIO(text))
+    if "Team Name" not in (reader.fieldnames or []):
+        raise ValueError("Not the team registration CSV (no 'Team Name' column)")
+
     teams: list[Team] = []
-    for row in csv.DictReader(io.StringIO(text)):
+    for row in reader:
         members: list[str] = []
         programs: set[str] = set()
         for n in range(1, MAX_TEAM_SIZE + 1):
@@ -87,12 +100,26 @@ def parse_teams_csv(text: str) -> list[Team]:
     return sorted(teams, key=lambda team: team["name"].lower())
 
 
-def fetch_teams() -> list[Team]:
-    """Download and parse the sheet. Raises requests.RequestException on failure."""
+def download_sheet_csv() -> str:
+    """Download the sheet as CSV text. Raises requests.RequestException on failure."""
     response = requests.get(SHEET_URL, timeout=SHEET_TIMEOUT_SECONDS)
     response.raise_for_status()
     response.encoding = "utf-8"  # the sheet contains Thai text and emoji
-    return parse_teams_csv(response.text)
+    return response.text
+
+
+def fetch_teams() -> list[Team]:
+    """Download and parse the live sheet."""
+    return parse_teams_csv(download_sheet_csv())
+
+
+def load_snapshot() -> list[Team] | None:
+    """Parse the saved snapshot, or return None if it is missing or invalid."""
+    try:
+        return parse_teams_csv(SNAPSHOT_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError, csv.Error):
+        logger.exception("Could not load the team snapshot %s", SNAPSHOT_PATH)
+        return None
 
 
 _teams_cache: dict = {"teams": None, "fetched_at": 0.0}
@@ -101,8 +128,8 @@ _teams_cache: dict = {"teams": None, "fetched_at": 0.0}
 def get_teams() -> list[Team] | None:
     """Return the team list, cached in memory for CACHE_TTL_SECONDS.
 
-    If the download fails, the last good list is returned (even if stale);
-    if there is none, returns None.
+    If the live sheet can't be read, falls back to the last good list (even
+    if stale), then to the saved snapshot. Returns None only if all fail.
     """
     is_fresh = time.monotonic() - _teams_cache["fetched_at"] < CACHE_TTL_SECONDS
     if _teams_cache["teams"] is not None and is_fresh:
@@ -110,9 +137,11 @@ def get_teams() -> list[Team] | None:
 
     try:
         teams = fetch_teams()
-    except (requests.RequestException, csv.Error):
+    except (requests.RequestException, ValueError, csv.Error):
         logger.exception("Could not load the team sheet")
-        return _teams_cache["teams"]
+        if _teams_cache["teams"] is not None:
+            return _teams_cache["teams"]
+        return load_snapshot()
 
     _teams_cache.update(teams=teams, fetched_at=time.monotonic())
     return teams
@@ -149,7 +178,7 @@ def scores() -> str:
 
 @app.route("/teams")
 def teams() -> str:
-    """Registered teams, read from the Google Sheet."""
+    """Registered teams, from the Google Sheet (or the saved snapshot)."""
     team_list = get_teams()
     if team_list is None:
         return render_template("teams.html", teams=None, error=TEAMS_ERROR_MESSAGE)

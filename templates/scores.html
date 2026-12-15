@@ -3,13 +3,11 @@
 {% block style %}
 <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/scores.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='scoreboard/style_domjudge.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='scoreboard/css/bootstrap.min.css?v=9.0.0') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='scoreboard/css/fontawesome-all.min.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='/public/scoreboard-category-color.css') }}">
-<script src="{{ url_for('static', filename='scoreboard/js/jquery.min.js?v=9.0.0') }}"></script>
-<script src="{{ url_for('static', filename='scoreboard/js/jquery.debounce.min.js?v=9.0.0') }}"></script>
-<script src="{{ url_for('static', filename='scoreboard/js/bootstrap.bundle.min.js?v=9.0.0') }}"></script>
-{{ super() }}
+<script src="{{ url_for('static', filename='scoreboard/js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='scoreboard/js/jquery.debounce.min.js') }}"></script>
+<script src="{{ url_for('static', filename='scoreboard/js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='scoreboard/js/domjudge.js') }}"></script>
 {% endblock %}
 
 {% block page_title %}Scores{% endblock %}
@@ -21,42 +19,15 @@
 {# No bottom spacer on this page. #}
 {% block page_end %}{% endblock %}
 
-{#- DOMjudge's scoreboard bootstrapping code. Note: base.html has no "scripts"
-    block, so this is currently not rendered. -#}
+{#- Scoreboard behaviour from domjudge.js: clicking a problem cell opens a popup
+    with that team's submissions (data in static/scoreboard/submissions-data.json).
+    Team-name modals work through Bootstrap's data-bs-toggle.
+    initFavouriteTeams() from DOMjudge's original page is left out on purpose:
+    it adds heart icons to every row and stores favourites in a cookie. -#}
 {% block scripts %}
 <script>
-    var domjudge_base_url = ""
-    var markdownPreviewUrl = "/markdown-preview"
     $(function () {
-        /* toggle refresh if set */
-        /* Enable page refresh if set if wanted by the page, and wanted by the user */
-
-        initializeAjaxModals()
-    });
-</script>
-<script>
-    initFavouriteTeams()
-    pinScoreheader()
-    initScoreboardSubmissions()
-
-
-    var scoreboardUrl = ''
-
-    $(function () {
-        window.initializeScoreboard = function () {
-            var $newProgress = $('[data-ajax-refresh-target] > .d-none > [data-progress-bar]')
-            if ($newProgress.length) {
-                var $oldProgress = $('body > [data-progress-bar]')
-                $oldProgress.html($newProgress.children())
-                $newProgress.parent().remove()
-            }
-
-            initFavouriteTeams()
-            pinScoreheader()
-            resizeMobileTeamNamesAndProblemBadges()
-            initScoreboardSubmissions()
-        }
-
-    });
+        initScoreboardSubmissions()
+    })
 </script>
 {% endblock %}

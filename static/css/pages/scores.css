@@ -12,3 +12,9 @@
 .main-title {
   color: var(--core-white);
 }
+
+/* DOMjudge's popups (submissions, team details) expect dark text on their
+   white background, but this site's body text is white. */
+.modal-content {
+  color: var(--core-black);
+}
